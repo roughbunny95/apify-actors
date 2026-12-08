@@ -18,12 +18,12 @@ VIES depends on 27 national systems that are often busy or offline. This Actor:
 - **Never charges a non-answer**: if a country stays offline, the row says `unavailable`, try again later.
 - Accepts messy input: spaces, dots, `GR` for Greece (converted to `EL`), a default country for numbers without prefix.
 
-## Output example
+## Output example (illustrative values)
 
 ```json
 {
-  "input": "IT 00743110157",
-  "fullVatNumber": "IT00743110157",
+  "input": "IT 12345678903",
+  "fullVatNumber": "IT12345678903",
   "status": "valid",
   "valid": true,
   "name": "EXAMPLE S.P.A.",
