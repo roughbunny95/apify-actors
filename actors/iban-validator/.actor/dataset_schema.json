@@ -1,0 +1,161 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "input": {
+        "type": "string",
+        "description": "Value as given."
+      },
+      "iban": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "IBAN without spaces."
+      },
+      "valid": {
+        "type": "boolean",
+        "description": "True if structure, country format and check digits are all correct."
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the IBAN is invalid."
+      },
+      "countryCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Country code."
+      },
+      "checkDigits": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "IBAN check digits."
+      },
+      "bankCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "National bank code."
+      },
+      "branchCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Branch code, where the country uses one."
+      },
+      "accountCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Account number part."
+      },
+      "bic": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "BIC/SWIFT of the bank, when known."
+      },
+      "bankName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Bank name, when known."
+      },
+      "bankStatus": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Bank status in the registry (e.g. active, merged)."
+      },
+      "successorBankCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Bank code of the bank that took over a merged bank."
+      },
+      "inSepaZone": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "True if the country is in the SEPA zone."
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Country currency."
+      },
+      "formatted": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "IBAN in groups of four."
+      }
+    },
+    "required": [
+      "input",
+      "valid"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "iban",
+          "valid",
+          "error",
+          "bankName",
+          "bic",
+          "countryCode",
+          "inSepaZone"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "iban": {
+            "label": "IBAN"
+          },
+          "valid": {
+            "label": "Valid"
+          },
+          "error": {
+            "label": "Error"
+          },
+          "bankName": {
+            "label": "Bank"
+          },
+          "bic": {
+            "label": "BIC"
+          },
+          "countryCode": {
+            "label": "Country"
+          },
+          "inSepaZone": {
+            "label": "SEPA"
+          }
+        }
+      }
+    }
+  }
+}

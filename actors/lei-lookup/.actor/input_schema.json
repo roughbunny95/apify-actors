@@ -1,0 +1,48 @@
+{
+  "title": "LEI Lookup input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "leis": {
+      "title": "LEI codes",
+      "type": "array",
+      "editor": "stringList",
+      "description": "20-character LEI codes, one per line. Wrong codes are flagged for free.",
+      "prefill": [
+        "315700DHB47UOCE2LE29"
+      ]
+    },
+    "companyNames": {
+      "title": "Company names",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Search the register by legal or trade name, one per line."
+    },
+    "maxResultsPerName": {
+      "title": "Results per name",
+      "type": "integer",
+      "description": "How many companies to return for each name searched.",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 3
+    },
+    "country": {
+      "title": "Country (for name search)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Two-letter country code of the legal address, e.g. IT, DE. Optional."
+    },
+    "activeOnly": {
+      "title": "Active companies only",
+      "type": "boolean",
+      "description": "Skip entities that are no longer active.",
+      "default": false
+    },
+    "includeParents": {
+      "title": "Include parent companies",
+      "type": "boolean",
+      "description": "Add the direct and ultimate parent (LEI and name), where reported.",
+      "default": false
+    }
+  }
+}

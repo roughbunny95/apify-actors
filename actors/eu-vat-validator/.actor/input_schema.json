@@ -1,0 +1,48 @@
+{
+  "title": "EU VAT Validator input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "vatNumbers": {
+      "title": "VAT numbers",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One per line, with country prefix (IT00743110157, DE 123456789...). Spaces and dots are fine. Duplicates are removed.",
+      "prefill": [
+        "IT00743110157",
+        "IE6388047V"
+      ]
+    },
+    "defaultCountry": {
+      "title": "Default country",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Two-letter code used for numbers written without a prefix, e.g. IT. Optional."
+    },
+    "requesterVatNumber": {
+      "title": "Your VAT number (for proof)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional. With your own EU VAT number, VIES returns a consultation number for each check: official proof that you verified the customer."
+    },
+    "maxRetries": {
+      "title": "Retries when VIES is busy",
+      "type": "integer",
+      "description": "National VAT systems are often busy; the check is retried with pauses.",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 4
+    },
+    "maxConcurrency": {
+      "title": "Checks in parallel",
+      "type": "integer",
+      "description": "Keep it low: VIES limits parallel requests.",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3
+    }
+  },
+  "required": [
+    "vatNumbers"
+  ]
+}

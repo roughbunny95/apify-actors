@@ -1,0 +1,235 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "LEI or name searched."
+      },
+      "matchType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "lei or name."
+      },
+      "found": {
+        "type": "boolean",
+        "description": "False when nothing was found (not charged)."
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why nothing was returned."
+      },
+      "lei": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "LEI code."
+      },
+      "legalName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Legal name."
+      },
+      "otherNames": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Other and trade names."
+      },
+      "entityStatus": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "ACTIVE or INACTIVE."
+      },
+      "registrationStatus": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "LEI status: ISSUED, LAPSED, RETIRED..."
+      },
+      "jurisdiction": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Legal jurisdiction."
+      },
+      "legalFormCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "ISO 20275 legal form code."
+      },
+      "category": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Entity category."
+      },
+      "registeredAs": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Number in the national business register."
+      },
+      "registrationAuthority": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "GLEIF code of the business register."
+      },
+      "legalAddress": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "lines, city, region, postalCode, country."
+      },
+      "headquartersAddress": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "lines, city, region, postalCode, country."
+      },
+      "entityCreationDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Company creation date."
+      },
+      "initialRegistrationDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "First LEI registration."
+      },
+      "lastUpdateDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Last update of the record."
+      },
+      "nextRenewalDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "LEI renewal due date (a lapsed LEI is a compliance issue)."
+      },
+      "corroborationLevel": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "How well GLEIF verified the data."
+      },
+      "bic": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "BIC codes linked to the entity."
+      },
+      "successorLei": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "LEI of the successor after a merger."
+      },
+      "gleifUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Record page on GLEIF."
+      },
+      "directParent": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "Direct parent: lei, legalName, country (when requested)."
+      },
+      "ultimateParent": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "Ultimate parent: lei, legalName, country (when requested)."
+      }
+    },
+    "required": [
+      "query",
+      "found"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "query",
+          "legalName",
+          "lei",
+          "entityStatus",
+          "registrationStatus",
+          "jurisdiction",
+          "registeredAs",
+          "nextRenewalDate"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "query": {
+            "label": "Query"
+          },
+          "legalName": {
+            "label": "Legal name"
+          },
+          "lei": {
+            "label": "LEI"
+          },
+          "entityStatus": {
+            "label": "Status"
+          },
+          "registrationStatus": {
+            "label": "LEI status"
+          },
+          "jurisdiction": {
+            "label": "Jurisdiction"
+          },
+          "registeredAs": {
+            "label": "Register no."
+          },
+          "nextRenewalDate": {
+            "label": "Renewal"
+          }
+        }
+      }
+    }
+  }
+}

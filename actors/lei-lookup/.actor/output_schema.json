@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "LEI Lookup: GLEIF Company Data by LEI or Name output",
+  "description": "One row per legal entity found, plus free rows for queries without a match.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Legal entities",
+      "description": "One row per legal entity found, plus free rows for queries without a match.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Counts for the run and whether the spending limit was reached.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

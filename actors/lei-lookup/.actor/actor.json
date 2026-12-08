@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "lei-lookup",
+  "title": "LEI Lookup: GLEIF Company Data by LEI or Name",
+  "description": "Official company data from the GLEIF register by LEI code or company name: legal name, status, register number, addresses, legal form, renewal date, BIC and parent companies.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

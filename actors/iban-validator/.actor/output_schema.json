@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "IBAN Validator: Bank Name, BIC & SEPA Check output",
+  "description": "One row per IBAN with validity, reason, bank name, BIC and codes.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "IBANs",
+      "description": "One row per IBAN with validity, reason, bank name, BIC and codes.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Counts for the run and whether the spending limit was reached.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

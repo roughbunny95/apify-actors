@@ -1,0 +1,125 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "input": {
+        "type": "string",
+        "description": "Value as given."
+      },
+      "countryCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Country code (EL for Greece, XI for Northern Ireland)."
+      },
+      "vatNumber": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Number without prefix."
+      },
+      "fullVatNumber": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Prefix and number."
+      },
+      "valid": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "True if VIES confirms the number is active; null if VIES did not answer."
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "valid, invalid, invalid_format or unavailable."
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Reason for invalid_format or unavailable."
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Registered name, when the country shares it."
+      },
+      "address": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Registered address, when the country shares it."
+      },
+      "requestDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Date of the VIES answer."
+      },
+      "consultationNumber": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Official VIES consultation number (only with your own VAT number in the input)."
+      },
+      "checkedAt": {
+        "type": "string",
+        "description": "Time of the check, ISO 8601 UTC."
+      }
+    },
+    "required": [
+      "input",
+      "status"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "fullVatNumber",
+          "status",
+          "name",
+          "address",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "fullVatNumber": {
+            "label": "VAT number"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "name": {
+            "label": "Name"
+          },
+          "address": {
+            "label": "Address"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    }
+  }
+}

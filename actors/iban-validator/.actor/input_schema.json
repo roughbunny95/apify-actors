@@ -1,0 +1,27 @@
+{
+  "title": "IBAN Validator input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "ibans": {
+      "title": "IBANs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One IBAN per line. Spaces, dashes and an 'IBAN' prefix are fine. Duplicates are removed.",
+      "prefill": [
+        "IT60 X054 2811 1010 0000 0123 456",
+        "DE89370400440532013000",
+        "FR7630006000011234567890189"
+      ]
+    },
+    "onlyValid": {
+      "title": "Return only valid IBANs",
+      "type": "boolean",
+      "description": "Skip invalid IBANs in the results (they are not charged).",
+      "default": false
+    }
+  },
+  "required": [
+    "ibans"
+  ]
+}

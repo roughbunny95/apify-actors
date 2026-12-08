@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "EU VAT Number Validator (VIES): Bulk Check output",
+  "description": "One row per VAT number with status, name, address and consultation number.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "VAT checks",
+      "description": "One row per VAT number with status, name, address and consultation number.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Counts for the run and whether the spending limit was reached.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

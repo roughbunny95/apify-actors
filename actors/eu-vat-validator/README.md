@@ -1,0 +1,46 @@
+# EU VAT Number Validator (VIES): Bulk Check
+
+Validate **EU VAT numbers in bulk** with **VIES**, the European Commission's official service. For each number: **valid or not**, the **registered company name and address** (where the country shares them) and, if you add your own VAT number, the **official VIES consultation number** you can keep as proof of the check.
+
+## Why use it
+
+- **Zero-rated intra-EU invoices (reverse charge)** need a valid customer VAT number at the time of supply. The consultation number is the proof tax auditors ask for.
+- **Clean B2B customer and supplier lists** in your ERP before invoicing.
+- **Onboarding and KYB**: confirm that a company exists and is VAT-registered.
+- **Automations and AI agents**: one call checks hundreds of numbers.
+
+## Built for VIES's bad days
+
+VIES depends on 27 national systems that are often busy or offline. This Actor:
+
+- **Catches typos before asking VIES**: format checks for every EU country (plus the Italian check digit), so obvious mistakes come back instantly as `invalid_format` and are **free**.
+- **Retries busy countries** with growing pauses (`MS_UNAVAILABLE`, `MS_MAX_CONCURRENT_REQ`...).
+- **Never charges a non-answer**: if a country stays offline, the row says `unavailable`, try again later.
+- Accepts messy input: spaces, dots, `GR` for Greece (converted to `EL`), a default country for numbers without prefix.
+
+## Output example
+
+```json
+{
+  "input": "IT 00743110157",
+  "fullVatNumber": "IT00743110157",
+  "status": "valid",
+  "valid": true,
+  "name": "EXAMPLE S.P.A.",
+  "address": "VIA EXAMPLE 1, 20100 MILANO MI",
+  "requestDate": "2026-12-08",
+  "consultationNumber": "WAPIAAAAZ1x2y3"
+}
+```
+
+`status` is one of `valid`, `invalid`, `invalid_format`, `unavailable`.
+
+## Pricing
+
+**$3 per 1,000 VAT numbers answered by VIES** (valid or invalid). Wrong formats, duplicates and numbers VIES could not answer are **free**.
+
+## Good to know
+
+- Some countries (e.g. Germany, Spain) do not share name and address through VIES; you still get valid/invalid.
+- The consultation number is issued only when you provide your own valid EU VAT number in "Your VAT number".
+- This is a technical check against the official register, not tax advice.
