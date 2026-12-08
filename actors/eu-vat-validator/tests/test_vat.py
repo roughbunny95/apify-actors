@@ -19,3 +19,8 @@ def test_parse_variants():
     assert parse({"valid": False, "name": "---"})[:2] == (False, None)
     assert parse({"isValid": True, "userError": "VALID"})[:2] == (True, None)
     assert parse({"actionSucceed": False, "errorWrappers": [{"error": "MS_UNAVAILABLE"}]})[:2] == (None, "MS_UNAVAILABLE")
+
+
+def test_real_vies_address_spacing():
+    _, _, f = parse({"valid": True, "address": "LARGO FRANCESCO RICHINI 6 , 20122 MILANO MI"})
+    assert f["address"] == "LARGO FRANCESCO RICHINI 6, 20122 MILANO MI"

@@ -45,7 +45,7 @@ def check(raw: str) -> dict:
     except Exception:  # noqa: BLE001
         pass
     try:
-        out["currency"] = iban.currency_code
+        out["currency"] = iban.currency_code or None
     except Exception:  # noqa: BLE001
         pass
     bank = None

@@ -66,6 +66,7 @@ def _clean(v):
     if v is None:
         return None
     v = " ".join(str(v).replace("\n", ", ").split()).strip(" ,")
+    v = re.sub(r"\s+,", ",", v)
     return None if v in ("", "---", "N/A") else v
 
 
