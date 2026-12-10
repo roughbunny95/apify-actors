@@ -24,3 +24,25 @@ def test_parse_variants():
 def test_real_vies_address_spacing():
     _, _, f = parse({"valid": True, "address": "LARGO FRANCESCO RICHINI 6 , 20122 MILANO MI"})
     assert f["address"] == "LARGO FRANCESCO RICHINI 6, 20122 MILANO MI"
+
+
+def test_backoff_has_jitter_and_cap():
+    from src.main import backoff
+    values = {round(backoff(1, 3.0), 3) for _ in range(20)}
+    assert len(values) > 1 and all(3.0 <= v <= 9.0 for v in values)
+    assert backoff(10, 3.0) <= 45.0
+
+
+def test_global_limit_pauses_new_requests():
+    import asyncio
+    from src import main as m
+
+    async def scenario():
+        t = m.Throttle(3)
+        t.pause_all(0.2)
+        loop = asyncio.get_running_loop()
+        start = loop.time()
+        await t.wait_global()
+        return loop.time() - start
+
+    assert asyncio.run(scenario()) >= 0.19

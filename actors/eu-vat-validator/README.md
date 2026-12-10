@@ -14,7 +14,8 @@ Validate **EU VAT numbers in bulk** with **VIES**, the European Commission's off
 VIES depends on 27 national systems that are often busy or offline. This Actor:
 
 - **Catches typos before asking VIES**: format checks for every EU country (plus the Italian check digit), so obvious mistakes come back instantly as `invalid_format` and are **free**.
-- **Retries busy countries** with growing pauses (`MS_UNAVAILABLE`, `MS_MAX_CONCURRENT_REQ`...).
+- **Retries busy countries** with growing, randomised pauses, one request at a time per country (`MS_UNAVAILABLE`, `MS_MAX_CONCURRENT_REQ`...).
+- **Stops launching new checks when VIES as a whole is overloaded** (`GLOBAL_MAX_CONCURRENT_REQ`), instead of hammering it.
 - **Never charges a non-answer**: if a country stays offline, the row says `unavailable`, try again later.
 - Accepts messy input: spaces, dots, `GR` for Greece (converted to `EL`), a default country for numbers without prefix.
 

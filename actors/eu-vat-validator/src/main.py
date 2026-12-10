@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import random
 import re
 from datetime import datetime, timezone
 
@@ -87,24 +88,58 @@ def parse(data: dict) -> tuple[bool | None, str | None, dict]:
     return (bool(valid) if valid is not None and not err else None), err, fields
 
 
-async def ask_vies(client: httpx.AsyncClient, cc: str, num: str, requester: tuple | None, tries: int):
+GLOBAL_LIMIT = {"GLOBAL_MAX_CONCURRENT_REQ", "GLOBAL_MAX_CONCURRENT_REQ_TIME", "SERVICE_UNAVAILABLE"}
+
+
+class Throttle:
+    """One request at a time per member state; a VIES-wide limit pauses every new request."""
+
+    def __init__(self, concurrency: int):
+        self.sem = asyncio.Semaphore(concurrency)
+        self.countries: dict[str, asyncio.Semaphore] = {}
+        self.resume_at = 0.0
+
+    def country(self, cc: str) -> asyncio.Semaphore:
+        return self.countries.setdefault(cc, asyncio.Semaphore(1))
+
+    async def wait_global(self):
+        loop = asyncio.get_running_loop()
+        while (delay := self.resume_at - loop.time()) > 0:
+            await asyncio.sleep(delay)
+
+    def pause_all(self, seconds: float):
+        loop = asyncio.get_running_loop()
+        self.resume_at = max(self.resume_at, loop.time() + seconds)
+
+
+def backoff(attempt: int, base: float) -> float:
+    """Exponential backoff with jitter so parallel retries do not fire in lockstep."""
+    return min(30.0, base * 2 ** attempt) * random.uniform(0.5, 1.5)
+
+
+async def ask_vies(client: httpx.AsyncClient, cc: str, num: str, requester: tuple | None, tries: int,
+                   throttle: Throttle):
     body = {"countryCode": cc, "vatNumber": num}
     if requester:
         body.update(requesterMemberStateCode=requester[0], requesterNumber=requester[1])
     err = "SERVICE_UNAVAILABLE"
     for attempt in range(tries):
-        try:
-            r = await client.post(VIES, json=body)
-            data = r.json() if r.content else {}
-        except (httpx.TimeoutException, httpx.TransportError, ValueError):
-            data, err = {}, "TIMEOUT"
-        else:
-            valid, err, fields = parse(data)
-            if err is None and valid is not None:
-                return valid, None, fields
-            if err not in RETRYABLE and err is not None:
-                return None, err, fields
-        await pause(min(30, 3 * 2 ** attempt))
+        await throttle.wait_global()
+        async with throttle.sem, throttle.country(cc):
+            try:
+                r = await client.post(VIES, json=body)
+                data = r.json() if r.content else {}
+            except (httpx.TimeoutException, httpx.TransportError, ValueError):
+                data, err = {}, "TIMEOUT"
+            else:
+                valid, err, fields = parse(data)
+                if err is None and valid is not None:
+                    return valid, None, fields
+                if err not in RETRYABLE and err is not None:
+                    return None, err, fields
+            if err in GLOBAL_LIMIT:
+                throttle.pause_all(backoff(attempt, 2.0))
+        await pause(backoff(attempt, 1.0 if err in GLOBAL_LIMIT else 3.0))
     return None, err, {}
 
 
@@ -123,7 +158,7 @@ async def main() -> None:
             else:
                 Actor.log.warning("requesterVatNumber is not a valid EU VAT number; consultation numbers disabled.")
         tries = max(1, min(int(inp.get("maxRetries", 4)), 8))
-        sem = asyncio.Semaphore(max(1, min(int(inp.get("maxConcurrency", 3)), 10)))
+        throttle = Throttle(max(1, min(int(inp.get("maxConcurrency", 3)), 10)))
         seen, jobs = set(), []
         for value in raw:
             value = str(value).strip()
@@ -156,8 +191,7 @@ async def main() -> None:
                     row.update(valid=False, status="invalid_format", error=problem)
                     stats["invalidFormat"] += 1
                 else:
-                    async with sem:
-                        valid, err, fields = await ask_vies(client, cc, num, requester, tries)
+                    valid, err, fields = await ask_vies(client, cc, num, requester, tries, throttle)
                     row.update(fields)
                     if valid is None:
                         row.update(status="unavailable", error=f"VIES could not answer ({err}); try again later")
