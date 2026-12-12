@@ -172,6 +172,7 @@ async def main() -> None:
         if not jobs:
             await Actor.fail(status_message="Add at least one VAT number in 'vatNumbers' (e.g. IT00743110157).")
             return
+        by_country: dict[str, dict] = {}
         stats = dict(valid=0, invalid=0, invalidFormat=0, unavailable=0)
         lock, stop = asyncio.Lock(), asyncio.Event()
 
@@ -183,7 +184,7 @@ async def main() -> None:
                     return
                 row = dict(input=value, countryCode=cc, vatNumber=num, fullVatNumber=f"{cc}{num}" if cc else num,
                            valid=None, status=None, error=None, name=None, address=None, requestDate=None,
-                           consultationNumber=None,
+                           consultationNumber=None, viesError=None,
                            checkedAt=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
                 problem = pre_check(cc, num)
                 charge = False
@@ -193,12 +194,17 @@ async def main() -> None:
                 else:
                     valid, err, fields = await ask_vies(client, cc, num, requester, tries, throttle)
                     row.update(fields)
+                    country = by_country.setdefault(cc, dict(valid=0, invalid=0, unavailable=0, errors={}))
                     if valid is None:
-                        row.update(status="unavailable", error=f"VIES could not answer ({err}); try again later")
+                        row.update(status="unavailable", viesError=err,
+                                   error=f"VIES could not answer ({err}); try again later")
                         stats["unavailable"] += 1
+                        country["unavailable"] += 1
+                        country["errors"][err] = country["errors"].get(err, 0) + 1
                     else:
                         row.update(valid=valid, status="valid" if valid else "invalid")
                         stats["valid" if valid else "invalid"] += 1
+                        country["valid" if valid else "invalid"] += 1
                         charge = True
                 async with lock:
                     if stop.is_set():
@@ -212,7 +218,8 @@ async def main() -> None:
 
             await asyncio.gather(*(one(*j) for j in jobs))
 
-        await Actor.set_value("OUTPUT", dict(stats, requested=len(jobs), spendingLimitReached=stop.is_set()))
+        await Actor.set_value("OUTPUT", dict(stats, requested=len(jobs), byCountry=dict(sorted(by_country.items())),
+                                             spendingLimitReached=stop.is_set()))
         msg = (f"{stats['valid']} valid, {stats['invalid']} invalid, {stats['invalidFormat']} wrong format, "
                f"{stats['unavailable']} not answered by VIES (not charged).")
         if stop.is_set():

@@ -12,7 +12,7 @@
     "summary": {
       "type": "string",
       "title": "Run summary",
-      "description": "Counts for the run and whether the spending limit was reached.",
+      "description": "Counts for the run, a per-country breakdown (valid, invalid, unavailable and VIES error codes) and whether the spending limit was reached.",
       "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
     }
   }

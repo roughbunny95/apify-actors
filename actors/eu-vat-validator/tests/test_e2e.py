@@ -32,3 +32,5 @@ def test_run(tmp_path):
     assert by["IE6388047V"]["status"] == "unavailable" and by["IE6388047V"]["valid"] is None
     assert by["IT00743110158"]["status"] == "invalid_format"
     assert out["valid"] == 1 and out["unavailable"] == 1 and out["invalidFormat"] == 2
+    assert out["byCountry"]["IE"] == {"valid": 0, "invalid": 0, "unavailable": 1, "errors": {"MS_UNAVAILABLE": 1}}
+    assert by["IE6388047V"]["viesError"] == "MS_UNAVAILABLE"
